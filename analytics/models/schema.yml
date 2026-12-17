@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: monthly_spending
+    description: Monthly spending totals grouped by currency.
+    columns:
+      - name: month
+        data_tests:
+          - not_null
+      - name: currency
+        data_tests:
+          - not_null
+      - name: total_spending
+        data_tests:
+          - not_null
+
+  - name: monthly_department_spending
+    description: Monthly spending grouped by department and currency.
+    columns:
+      - name: month
+        data_tests:
+          - not_null
+      - name: department
+        data_tests:
+          - not_null
+      - name: currency
+        data_tests:
+          - not_null
+      - name: transaction_count
+        data_tests:
+          - not_null
+      - name: total_spending
+        data_tests:
+          - not_null

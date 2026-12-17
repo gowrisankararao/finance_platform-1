@@ -1,0 +1,25 @@
+transaction_id,date,department,category,description,amount,currency,status
+TX-1001,2026-10-02,Engineering,Software,Cloud development tools,1240.00,USD,approved
+TX-1002,2026-10-03,Sales,Travel,Customer visit - Chicago,865.40,USD,approved
+TX-1003,2026-10-05,Marketing,Advertising,Search campaign,2150.00,USD,approved
+TX-1004,2026-10-06,Finance,Office Supplies,Printer paper and supplies,186.25,USD,approved
+TX-1005,2026-10-08,Engineering,Hardware,Developer monitors,1799.98,USD,approved
+TX-1006,2026-10-09,Human Resources,Training,New manager workshop,920.00,USD,approved
+TX-1007,2026-10-11,Sales,Meals,Partner meeting,148.60,USD,approved
+TX-1008,2026-10-12,Marketing,Software,Design platform subscription,540.00,USD,approved
+TX-1009,2026-10-14,Engineering,Travel,Technical conference,1325.75,USD,pending
+TX-1010,2026-10-15,Finance,Software,Accounting platform subscription,780.00,USD,approved
+TX-1011,2026-10-17,Sales,Advertising,Sales event sponsorship,2500.00,USD,pending
+TX-1012,2026-10-18,Human Resources,Office Supplies,Recruiting materials,215.30,USD,approved
+TX-1013,2026-10-20,Engineering,Software,Code security scanning,950.00,USD,approved
+TX-1014,2026-10-22,Marketing,Travel,Campaign planning visit,610.20,USD,approved
+TX-1015,2026-10-24,Sales,Software,Sales analytics subscription,425.00,USD,approved
+TX-1016,2026-10-26,Finance,Training,Quarterly compliance course,375.00,USD,pending
+TX-1017,2026-11-01,Engineering,Software,Cloud development tools,1240.00,USD,approved
+TX-1018,2026-11-03,Sales,Travel,Customer visit - Boston,930.50,USD,approved
+TX-1019,2026-11-05,Marketing,Advertising,Holiday campaign,2875.00,USD,approved
+TX-1020,2026-11-07,Finance,Office Supplies,Quarterly supplies,143.80,USD,approved
+TX-1021,2026-11-10,Engineering,Hardware,Testing devices,860.00,USD,approved
+TX-1022,2026-11-12,Human Resources,Training,Interview skills workshop,490.00,USD,approved
+TX-1023,2026-11-15,Sales,Meals,Customer workshop,205.75,USD,pending
+TX-1024,2026-11-17,Marketing,Software,Design platform subscription,540.00,USD,approved

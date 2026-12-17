@@ -1,0 +1,37 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.pytest_cache/
+.DS_Store
+
+# Python environments
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+!.env.sample
+profiles.yml
+*.pem
+*.key
+
+# Node and Angular generated files
+node_modules/
+.angular/
+dist/
+coverage/
+
+# dbt generated files
+analytics/target/
+analytics/dbt_packages/
+analytics/logs/
+analytics/.user.yml
+
+# Local logs
+*.log

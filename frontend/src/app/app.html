@@ -1,0 +1,266 @@
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">F</div>
+      <div>
+        <strong>Finance Intelligence</strong>
+        <small>FINANCE OVERVIEW</small>
+      </div>
+    </div>
+
+    <button class="refresh" (click)="refresh()" [disabled]="loading">
+      {{ loading ? 'Loading…' : 'Refresh data' }}
+    </button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">FINANCE DASHBOARD</p>
+        <h1>Know where your money goes.</h1>
+        <p class="subheading">
+          A clear view of sample spending across your departments.
+        </p>
+      </div>
+      <span class="demo-label">DEMO DATA</span>
+    </section>
+
+    @if (error) {
+      <div class="error" role="alert">{{ error }}</div>
+    }
+
+    @if (loading) {
+      <div class="loading" role="status">Loading finance data…</div>
+    }
+
+    @if (summary; as data) {
+      <section class="cards">
+        <article class="card">
+          <p>Total spending</p>
+          <h2>{{ money(data.total_spend) }}</h2>
+          <span>Across all sample transactions</span>
+        </article>
+
+        <article class="card">
+          <p>Transactions</p>
+          <h2>{{ data.transaction_count }}</h2>
+          <span>Expense records in the database</span>
+        </article>
+
+        <article class="card">
+          <p>Departments</p>
+          <h2>{{ departments.length }}</h2>
+          <span>With recorded spending</span>
+        </article>
+
+        <article class="card">
+          <p>Needs review</p>
+          <h2>{{ pendingCount }}</h2>
+          <span>Transactions marked pending</span>
+        </article>
+      </section>
+      <section class="panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Monthly spending</h2>
+      <p>Total expenses for each month</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Currency</th>
+          <th>Total spending</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (
+          report of monthlySpending;
+          track report.month + '-' + report.currency
+        ) {
+          <tr>
+            <td>{{ report.month }}</td>
+            <td>{{ report.currency }}</td>
+            <td class="amount">{{ report.total_spending }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3">No monthly reports are available.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+      @if (budgetSummary; as budget) {
+        <section class="panel budget-panel">
+          <div class="panel-heading budget-heading">
+            <div>
+              <h2>Budget vs. actual</h2>
+              <p>Compare department spending with its monthly budget.</p>
+            </div>
+
+            <label class="month-picker">
+              <span>Reporting month</span>
+              <select
+                [value]="selectedMonth"
+                (change)="onMonthChange($event)"
+                [disabled]="loading"
+              >
+                <option value="2026-10">October 2026</option>
+                <option value="2026-11">November 2026</option>
+              </select>
+            </label>
+          </div>
+
+          <p class="budget-month">Budget report for {{ budget.month }}</p>
+          <div class="cards">
+  <article class="card">
+    <p>Monthly budget</p>
+    <h2>{{ money(totalBudget) }}</h2>
+  </article>
+
+  <article class="card">
+    <p>Monthly spending</p>
+    <h2>{{ money(budgetActual) }}</h2>
+  </article>
+
+  <article class="card">
+    <p>{{ budgetVariance > 0 ? 'Over budget' : 'Budget remaining' }}</p>
+    <h2>{{ money(budgetVariance > 0 ? budgetVariance : -budgetVariance) }}</h2>
+  </article>
+</div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Department</th>
+                  <th>Budget</th>
+                  <th>Actual spending</th>
+                  <th>Variance</th>
+                  <th>Used</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (department of budget.departments; track department.department) {
+                  <tr>
+                    <td>{{ department.department }}</td>
+                    <td>{{ money(department.budget) }}</td>
+                    <td>{{ money(department.actual) }}</td>
+                    <td [class.over-budget-text]="department.variance > 0">
+                      {{ money(department.variance) }}
+                    </td>
+                    <td>
+                      <div class="budget-usage">
+                        <span>{{ department.utilization_pct }}%</span>
+                        <div class="bar-track">
+                          <div
+                            class="bar-fill"
+                            [class.over-budget-fill]="department.utilization_pct > 100"
+                            [style.width.%]="budgetWidth(department)"
+                          ></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span
+                        class="status"
+                        [class.over-budget]="department.status === 'over budget'"
+                      >
+                        {{ department.status }}
+                      </span>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="6">No budget records are available for this month.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <p class="footnote">{{ budget.data_note }}</p>
+        </section>
+      }
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Spending by department</h2>
+            <p>Departments ranked by total spend</p>
+          </div>
+        </div>
+
+        @for (department of departments; track department.name) {
+          <div class="department-row">
+            <div class="department-label">
+              <span>{{ department.name }}</span>
+              <strong>{{ money(department.amount) }}</strong>
+            </div>
+            <div class="bar-track">
+              <div
+                class="bar-fill"
+                [style.width.%]="barWidth(department.amount)"
+              ></div>
+            </div>
+          </div>
+        }
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Recent expenses</h2>
+            <p>Latest transactions from the sample dataset</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Department</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (expense of recentExpenses; track expense.transaction_id) {
+                <tr>
+                  <td>{{ expense.date }}</td>
+                  <td>{{ expense.department }}</td>
+                  <td>{{ expense.category }}</td>
+                  <td>{{ expense.description }}</td>
+                  <td class="amount">{{ money(expense.amount) }}</td>
+                  <td>
+                    <span
+                      class="status"
+                      [class.pending]="expense.status === 'pending'"
+                    >
+                      {{ expense.status }}
+                    </span>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="6">No expenses are available.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="footnote">{{ data.data_note }}</p>
+    }
+  </main>
+</div>
